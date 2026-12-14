@@ -108,6 +108,12 @@ h1, h2, h3 { font-family: "Caveat", "Segoe Print", cursive; font-weight: 700; le
   transition: background 0.15s, color 0.15s, transform 0.15s;
 }
 .btn:hover { background: var(--ink); color: var(--paper); transform: translateY(-2px); }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.hero-actions .btn { min-width: 220px; text-align: center; }
+@media (max-width: 560px) {
+  .hero-actions { flex-wrap: nowrap; gap: 12px; }
+  .hero-actions .btn { min-width: 0; flex: 1; padding: 14px 10px; font-size: 1.1rem; }
+}
 
 /* ---------- about ---------- */
 /* heading on its own row; the paragraph box and the photo box start at the same height and share
@@ -488,3 +494,45 @@ h1, h2, h3 { font-family: "Caveat", "Segoe Print", cursive; font-weight: 700; le
 .media-item.is-link img { transition: transform .25s ease; }
 .media-item.is-link:hover img { transform: scale(1.04); }
 .media-item.is-link:has(.media-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- resume as a web page (side-label layout, site fonts) ---------- */
+.resume-wrap { container-type: inline-size; }
+.resume-sheet { --gap: 36px; color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.55; }
+.resume-sheet h2, .resume-sheet h3 { font-family: var(--font-head); letter-spacing: 0; margin: 0; color: var(--ink); }
+.resume-sheet p { margin: 0; }
+.resume-sheet a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.r-head { margin-bottom: var(--gap); }
+.r-name { font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 600; line-height: 1.1; }
+.r-contact { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 10px; }
+/* contact items: phone copies to the clipboard, email and LinkedIn are links */
+.resume-sheet .r-btn {
+  display: inline-flex; align-items: center; gap: 7px; padding: 0; margin: 0; border: 0; background: none;
+  font: inherit; font-size: .95rem; line-height: 1.5; color: var(--muted); cursor: pointer; text-decoration: none;
+}
+.r-btn-label { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.resume-sheet .r-btn:hover, .resume-sheet .r-btn.is-copied { color: var(--ink); }
+.resume-sheet .r-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
+.r-btn svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* section title in a column on the left, content on the right */
+.r-sec { display: grid; grid-template-columns: 12rem minmax(0, 1fr); column-gap: 32px; }
+.r-sec > * { grid-column: 2; }
+.r-sec > h3 { grid-column: 1; grid-row: 1 / span 20; font-size: 1.05rem; font-weight: 600; text-transform: lowercase; padding-top: 1px; }
+.r-sec > h3::first-letter { text-transform: uppercase; }
+.r-sec + .r-sec { padding-top: var(--gap); }
+.r-entry + .r-entry { margin-top: 20px; }
+.r-row { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1em; }
+.r-row > span:first-child strong { font-weight: 600; }
+.r-row > span:last-child { margin-left: auto; text-align: right; color: var(--muted); }
+.r-row > span:last-child em { font-style: normal; }
+.r-i { color: var(--muted); }
+.r-list { margin: 6px 0 0; padding-left: 0; list-style: none; }
+.r-list li { position: relative; padding-left: 18px; margin: 3px 0; }
+.r-list li::before { content: ""; position: absolute; left: 3px; top: .68em; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); opacity: .45; }
+.r-line { margin: 4px 0; }
+/* "Honors: ..." lines: values line up in one column */
+.r-tabbed { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); column-gap: 12px; }
+.r-label strong { font-weight: 600; }
+@container (max-width: 560px) {
+  .r-sec { display: block; }
+  .r-sec > h3 { margin-bottom: 10px; }
+}
